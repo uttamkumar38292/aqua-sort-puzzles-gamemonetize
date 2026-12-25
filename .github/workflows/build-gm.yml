@@ -12,8 +12,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: 20
-      - run: npm ci
+          node-version: 22
+      - run: npm install --no-audit --no-fund
       - env:
           VITE_TARGET_PLATFORM: gamemonetize
         run: npm run build:gamemonetize || npm run build
