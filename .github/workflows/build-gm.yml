@@ -1,0 +1,27 @@
+name: Build GameMonetize ZIP
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm ci
+      - env:
+          VITE_TARGET_PLATFORM: gamemonetize
+        run: npm run build:gamemonetize || npm run build
+      - name: Zip dist root
+        run: |
+          cd dist
+          zip -r ../gamemonetize-build.zip .
+      - uses: actions/upload-artifact@v4
+        with:
+          name: gamemonetize-zip
+          path: gamemonetize-build.zip
