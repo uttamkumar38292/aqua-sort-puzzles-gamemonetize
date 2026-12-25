@@ -1,0 +1,6 @@
+{
+  "name": "Water Sort Puzzle",
+  "description": "A sleek, mobile-responsive Water Sort Puzzle web game with glossy glass tubes, smooth pouring animations, Web Audio API sound effects, 100+ solvable levels, and rewarded ad hooks.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
